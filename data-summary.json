@@ -1,0 +1,26 @@
+{
+  "rows": 732318,
+  "sourceRows": {
+    "history": 270060,
+    "augustTopupPerScenario": [
+      29856,
+      29856
+    ],
+    "budget120m": 201274,
+    "budget100m": 201272
+  },
+  "augustTargetAmount": 100000000.0,
+  "augustActualAmount": 64831811.77,
+  "augustTopupAmount": 35168188.23,
+  "annualBudgetRows": 74444,
+  "annualBudgetAmount": 1695000008.57,
+  "dictSizes": {
+    "regions": 22,
+    "subregions": 64,
+    "stores": 1146,
+    "majors": 6,
+    "categories": 23,
+    "brands": 54
+  },
+  "dataJsMb": 26.28
+}

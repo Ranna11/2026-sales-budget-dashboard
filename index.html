@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>2026年9-12月预算</title>
+    <link rel="stylesheet" href="./styles.css?v=20260828-mobile-github" />
+  </head>
+  <body>
+    <main class="shell">
+      <header class="topbar">
+        <div>
+          <h1>2026年9-12月预算</h1>
+          <p>2026年1-7月实际，8月实际+补齐预算，9-12月预算测算</p>
+        </div>
+        <div class="metric-switch" aria-label="指标切换">
+          <button class="metric-button active" data-metric="amount">采购金额</button>
+          <button class="metric-button" data-metric="qty">采购数量</button>
+        </div>
+      </header>
+
+      <section class="filters" aria-label="筛选条件">
+        <label>
+          <span>预算版本</span>
+          <select id="scenarioFilter"></select>
+        </label>
+        <label>
+          <span>大区</span>
+          <div class="multi-select" id="regionFilter"></div>
+        </label>
+        <label>
+          <span>小区</span>
+          <div class="multi-select" id="subregionFilter"></div>
+        </label>
+        <label>
+          <span>门店</span>
+          <div class="multi-select" id="storeFilter"></div>
+        </label>
+        <label>
+          <span>大类</span>
+          <div class="multi-select" id="majorFilter"></div>
+        </label>
+        <label>
+          <span>预算品类</span>
+          <div class="multi-select" id="categoryFilter"></div>
+        </label>
+        <label>
+          <span>预算品牌</span>
+          <div class="multi-select" id="brandFilter"></div>
+        </label>
+        <button id="resetFilters" class="reset-button">重置</button>
+        <p class="filter-note">多选筛选项不勾选时代表全部。</p>
+      </section>
+
+      <section class="kpis" aria-label="汇总指标">
+        <article>
+          <span>实际合计</span>
+          <strong id="actualKpi">-</strong>
+        </article>
+        <article>
+          <span>新预算合计</span>
+          <strong id="budgetKpi">-</strong>
+        </article>
+        <article>
+          <span>总计</span>
+          <strong id="totalKpi">-</strong>
+        </article>
+        <article>
+          <span>年初预算合计</span>
+          <strong id="targetKpi">-</strong>
+        </article>
+      </section>
+
+      <section class="trend">
+        <div class="section-head">
+          <h2>月度趋势</h2>
+          <span id="trendCaption">默认展示采购金额</span>
+        </div>
+        <canvas id="trendChart" width="1200" height="340" aria-label="按月实际预算趋势图"></canvas>
+      </section>
+
+      <section class="logic">
+        <div class="section-head">
+          <h2>9-12月预算逻辑说明</h2>
+        </div>
+        <div class="logic-grid">
+          <p>预算版本分为月均1.2亿和月均1亿，9-12月按四个月平均目标控制，单月不强制打平。</p>
+          <p>先生成基础曲线：品牌为“其他”的明细取历史月均；其他非促销品类品牌按历史月均结构预估。</p>
+          <p>基础曲线中，油品、蓄电池非“其他”品牌按1-7月各月数据去除最高月、最低月后的月均测算，9月、10月按1.3倍，11月、12月按0.7倍。</p>
+          <p>基础曲线形成后，全品类统一乘以版本系数，得到月均1亿和月均1.2亿两个不同版本；采购数量取整。</p>
+          <p>8月缺失日期按8月已发生结构补齐至1亿，并在页面中以实际和预算分色展示。</p>
+        </div>
+      </section>
+
+      <section class="analysis">
+        <div class="section-head">
+          <h2>明细分析</h2>
+          <span id="tableCaption">按大区到月展示</span>
+        </div>
+        <nav class="tabs" aria-label="分析维度">
+          <button class="tab active" data-view="region">大区到月</button>
+          <button class="tab" data-view="subregion">小区到月</button>
+          <button class="tab" data-view="store">门店到月</button>
+          <button class="tab" data-view="major">大类到月</button>
+          <button class="tab" data-view="category">品类到月</button>
+          <button class="tab" data-view="categoryBrand">品类品牌到月</button>
+        </nav>
+        <div class="table-wrap">
+          <table id="analysisTable"></table>
+        </div>
+      </section>
+    </main>
+
+    <script src="./sales-data.js?v=20260828-mobile-github"></script>
+    <script src="./app.js?v=20260828-mobile-github"></script>
+  </body>
+</html>
